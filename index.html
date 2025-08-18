@@ -1,13 +1,72 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + TS</title>
+    <title>链路视界 - Link Vision</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #1e1e2e, #2a2a4a);
+        font-family: 'Microsoft YaHei', Arial, sans-serif;
+        overflow: hidden;
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div id="three-container"></div>
+      <div id="controls">
+        <div class="control-panel">
+          <h2>链路视界控制台</h2>
+          <button id="start-encapsulation" class="control-btn">开始封装</button>
+          <button id="inject-error" class="control-btn" disabled>注入错误</button>
+          <button id="reset-scene" class="control-btn">重置场景</button>
+          <button id="help-btn" class="control-btn help-btn">使用帮助</button>
+        </div>
+        <div class="info-panel">
+          <h3>当前状态</h3>
+          <div id="status-display">等待开始...</div>
+        </div>
+      </div>
+      
+      <!-- 帮助对话框 -->
+      <div id="help-modal" class="modal hidden">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>使用帮助</h2>
+            <button id="close-help" class="close-btn">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="help-section">
+              <h3>功能概述</h3>
+              <p>链路视界是一个数据链路层可视化教学工具，通过3D动画演示帮助理解数据包封装、传输和错误处理机制。</p>
+            </div>
+            <div class="help-section">
+              <h3>操作指南</h3>
+              <ul>
+                <li><strong>开始封装</strong>：启动数据包封装演示</li>
+                <li><strong>注入错误</strong>：在传输过程中模拟错误</li>
+                <li><strong>重置场景</strong>：重置演示内容</li>
+              </ul>
+            </div>
+            <div class="help-section">
+              <h3>演示流程</h3>
+              <ol>
+                <li>数据包生成</li>
+                <li>添加帧头（包含MAC地址）</li>
+                <li>添加帧尾（包含CRC校验）</li>
+                <li>在信道中传输</li>
+                <li>接收端CRC校验</li>
+                <li>成功接收或丢弃错误帧</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
