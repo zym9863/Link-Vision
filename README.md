@@ -1,5 +1,7 @@
 # 链路视界 (Link Vision)
 
+[中文](README.md) | [English](README-EN.md)
+
 ## 项目简介
 
 链路视界是一个基于Three.js技术栈开发的数据链路层可视化教学工具，旨在通过生动的3D动画演示帮助用户理解数据链路层的核心概念。
