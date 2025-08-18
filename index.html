@@ -17,51 +17,125 @@
   </head>
   <body>
     <div id="app">
-      <div id="three-container"></div>
-      <div id="controls">
-        <div class="control-panel">
-          <h2>链路视界控制台</h2>
-          <button id="start-encapsulation" class="control-btn">开始封装</button>
-          <button id="inject-error" class="control-btn" disabled>注入错误</button>
-          <button id="reset-scene" class="control-btn">重置场景</button>
-          <button id="help-btn" class="control-btn help-btn">使用帮助</button>
-        </div>
-        <div class="info-panel">
-          <h3>当前状态</h3>
-          <div id="status-display">等待开始...</div>
+      <!-- 装饰性背景元素 -->
+      <div class="bg-decoration">
+        <div class="grid-lines"></div>
+        <div class="floating-particles">
+          <span class="particle"></span>
+          <span class="particle"></span>
+          <span class="particle"></span>
+          <span class="particle"></span>
+          <span class="particle"></span>
         </div>
       </div>
       
-      <!-- 帮助对话框 -->
+      <div id="three-container"></div>
+      
+      <div id="controls">
+        <div class="control-panel">
+          <div class="panel-header">
+            <span class="panel-icon">🎮</span>
+            <h2>链路视界控制台</h2>
+          </div>
+          <div class="btn-group">
+            <button id="start-encapsulation" class="control-btn">
+              <span class="btn-icon">▶</span>
+              <span class="btn-text">开始封装</span>
+            </button>
+            <button id="inject-error" class="control-btn danger-btn" disabled>
+              <span class="btn-icon">⚠</span>
+              <span class="btn-text">注入错误</span>
+            </button>
+            <button id="reset-scene" class="control-btn">
+              <span class="btn-icon">🔄</span>
+              <span class="btn-text">重置场景</span>
+            </button>
+            <button id="help-btn" class="control-btn help-btn">
+              <span class="btn-icon">❓</span>
+              <span class="btn-text">使用帮助</span>
+            </button>
+          </div>
+        </div>
+        
+        <div class="info-panel">
+          <div class="panel-header">
+            <span class="panel-icon">📊</span>
+            <h3>当前状态</h3>
+          </div>
+          <div id="status-display">
+            <div class="status-content">
+              <span class="status-indicator status-idle"></span>
+              <strong>等待开始</strong>
+              <p class="status-message">系统已准备就绪</p>
+            </div>
+          </div>
+          <!-- 新增统计信息 -->
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-icon">📦</span>
+              <span class="stat-value" id="packet-count">0</span>
+              <span class="stat-label">数据包</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">✅</span>
+              <span class="stat-value" id="success-count">0</span>
+              <span class="stat-label">成功</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-icon">❌</span>
+              <span class="stat-value" id="error-count">0</span>
+              <span class="stat-label">错误</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 增强版帮助对话框 -->
       <div id="help-modal" class="modal hidden">
         <div class="modal-content">
+          <div class="modal-glow"></div>
           <div class="modal-header">
-            <h2>使用帮助</h2>
+            <div class="modal-title">
+              <span class="modal-icon">💡</span>
+              <h2>使用帮助</h2>
+            </div>
             <button id="close-help" class="close-btn">&times;</button>
           </div>
           <div class="modal-body">
             <div class="help-section">
-              <h3>功能概述</h3>
+              <h3><span class="section-icon">🎯</span>功能概述</h3>
               <p>链路视界是一个数据链路层可视化教学工具，通过3D动画演示帮助理解数据包封装、传输和错误处理机制。</p>
             </div>
             <div class="help-section">
-              <h3>操作指南</h3>
-              <ul>
-                <li><strong>开始封装</strong>：启动数据包封装演示</li>
-                <li><strong>注入错误</strong>：在传输过程中模拟错误</li>
-                <li><strong>重置场景</strong>：重置演示内容</li>
+              <h3><span class="section-icon">🎮</span>操作指南</h3>
+              <ul class="help-list">
+                <li>
+                  <span class="list-icon">▶</span>
+                  <strong>开始封装</strong>：启动数据包封装演示
+                </li>
+                <li>
+                  <span class="list-icon">⚠</span>
+                  <strong>注入错误</strong>：在传输过程中模拟错误
+                </li>
+                <li>
+                  <span class="list-icon">🔄</span>
+                  <strong>重置场景</strong>：重置演示内容
+                </li>
               </ul>
             </div>
             <div class="help-section">
-              <h3>演示流程</h3>
-              <ol>
-                <li>数据包生成</li>
-                <li>添加帧头（包含MAC地址）</li>
-                <li>添加帧尾（包含CRC校验）</li>
-                <li>在信道中传输</li>
-                <li>接收端CRC校验</li>
-                <li>成功接收或丢弃错误帧</li>
+              <h3><span class="section-icon">📋</span>演示流程</h3>
+              <ol class="process-list">
+                <li><span class="step-number">1</span>数据包生成</li>
+                <li><span class="step-number">2</span>添加帧头（包含MAC地址）</li>
+                <li><span class="step-number">3</span>添加帧尾（包含CRC校验）</li>
+                <li><span class="step-number">4</span>在信道中传输</li>
+                <li><span class="step-number">5</span>接收端CRC校验</li>
+                <li><span class="step-number">6</span>成功接收或丢弃错误帧</li>
               </ol>
+            </div>
+            <div class="help-footer">
+              <p>💡 <em>提示：将鼠标悬停在控件上可查看更多信息</em></p>
             </div>
           </div>
         </div>
