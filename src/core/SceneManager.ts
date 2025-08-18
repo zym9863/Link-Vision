@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { TransmissionState } from '../models/DataModels';
-import type { Frame, NetworkNode, TransmissionStateType } from '../models/DataModels';
+import type { TransmissionStateType } from '../models/DataModels';
 
 /**
  * 3D场景管理器
@@ -15,9 +15,6 @@ export class SceneManager {
   // 场景对象
   private senderNode: THREE.Group | null = null;
   private receiverNode: THREE.Group | null = null;
-  private dataPacket: THREE.Group | null = null;
-  private frameHeader: THREE.Group | null = null;
-  private frameTrailer: THREE.Group | null = null;
   private transmissionPath: THREE.Line | null = null;
   
   // 动画相关
@@ -26,7 +23,6 @@ export class SceneManager {
   
   // 状态
   private currentState: TransmissionStateType = TransmissionState.IDLE;
-  private onStateChange?: (state: TransmissionStateType, message: string) => void;
 
   constructor(container: HTMLElement) {
     this.container = container;
@@ -240,22 +236,10 @@ export class SceneManager {
     animate();
   }
 
-  /**
-   * 设置状态变化回调
-   */
-  public setStateChangeCallback(callback: (state: TransmissionStateType, message: string) => void): void {
-    this.onStateChange = callback;
-  }
+  // 当前类暂不对外派发状态变化事件（由 AnimationController 负责）。
 
-  /**
-   * 更新状态
-   */
-  private updateState(state: TransmissionStateType, message: string): void {
-    this.currentState = state;
-    if (this.onStateChange) {
-      this.onStateChange(state, message);
-    }
-  }
+  // 注意：当前版本中 SceneManager 不直接驱动状态机，保留 setStateChangeCallback 与 getCurrentState
+  // 若后续加入交互动画，可在需要处调用外部传入的回调。
 
   /**
    * 获取场景对象（供其他组件使用）

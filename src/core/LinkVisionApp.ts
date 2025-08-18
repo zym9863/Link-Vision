@@ -2,7 +2,6 @@ import { SceneManager } from './SceneManager';
 import { AnimationController } from '../animations/AnimationController';
 import { UIController } from '../ui/UIController';
 import { TransmissionState } from '../models/DataModels';
-import type { TransmissionStateType } from '../models/DataModels';
 
 /**
  * 链路视界主应用程序
